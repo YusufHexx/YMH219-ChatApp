@@ -1,4 +1,4 @@
-namespace ChatUygulamasi
+namespace ChatSunucu
 {
     internal static class Program
     {

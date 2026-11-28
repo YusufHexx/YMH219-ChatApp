@@ -1,4 +1,4 @@
-namespace ChatUygulamasi
+namespace ChatIstemci
 {
     public partial class Form1 : Form
     {
