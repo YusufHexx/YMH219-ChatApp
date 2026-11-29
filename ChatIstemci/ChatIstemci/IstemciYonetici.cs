@@ -15,32 +15,35 @@ namespace ChatIstemci
 
         private CancellationTokenSource iptalKaynak;
 
-        private readonly SemaphoreSlim gondermeKilidi = new SemaphoreSlim(1, 1);
+        private readonly SemaphoreSlim gondermeKilidi = new(1, 1);
 
         //Sunucudan mesaj geldiğinde çalışan
         public event Action<string> MesajAlindi;
 
         //Bağlantı durumu değişirse çalışan
         public event Action<string> BaglantiDurumuDegisti;
+        public event Action<string> KullaniciListesiAlindi;
 
-        public bool BagliMi => istemci != null && istemci.Connected;
+
+
 
         //Sunucuya bağlanıyoruz
-        public async Task BaglanAsync(string ipAdresi, int port, string kullaniciAdi)
+        public async Task BaglanAsync(
+           string ipAdresi, int port,
+           string kullaniciAdi, string oda)
         {
-            if (string.IsNullOrWhiteSpace(ipAdresi)) throw new ArgumentException("IP adresi boş olamaz!");
-
-            if (string.IsNullOrWhiteSpace(kullaniciAdi)) throw new ArgumentException("Kullanıcı adı boş olamaz!");
-
             try
             {
                 istemci = new TcpClient();
+
                 await istemci.ConnectAsync(ipAdresi, port);
-                NetworkStream agAkisi = istemci.GetStream();
 
-                okuyucu = new StreamReader(agAkisi, new UTF8Encoding(false));
+                NetworkStream akis = istemci.GetStream();
 
-                yazici = new StreamWriter(agAkisi, new UTF8Encoding(false))
+                okuyucu = new StreamReader(akis, Encoding.UTF8);
+
+                yazici = new StreamWriter(
+                    akis, new UTF8Encoding(false))
                 {
                     AutoFlush = true,
                     NewLine = "\n"
@@ -48,13 +51,15 @@ namespace ChatIstemci
 
                 iptalKaynak = new CancellationTokenSource();
 
-                //Kullanıcı adını sunucuya gönderiyoruz
-                await yazici.WriteLineAsync("GIRIS|" + kullaniciAdi);
+                await SatirGonderAsync(
+                    "GIRIS|" + kullaniciAdi + "|" + oda);
 
-                BaglantiDurumuDegisti?.Invoke("Sunucuya bağlanıldı.");
+                BaglantiDurumuDegisti?.Invoke(
+                    "Sunucuya bağlanıldı.");
 
-                //Mesajları arka planda dinliyoruz
                 _ = MesajlariDinleAsync(iptalKaynak.Token);
+
+                await SatirGonderAsync("KULLANICILAR");
             }
             catch
             {
@@ -64,63 +69,102 @@ namespace ChatIstemci
         }
 
         //Sunucudan gelen mesajları dinleme
-        private async Task MesajlariDinleAsync(CancellationToken iptalBelirteci)
+
+        private async Task MesajlariDinleAsync(
+            CancellationToken belirteci)
         {
             try
             {
-                while (!iptalBelirteci.IsCancellationRequested)
+                while (!belirteci.IsCancellationRequested)
                 {
-                    string mesaj = await okuyucu.ReadLineAsync(iptalBelirteci);
+                    string mesaj =
+                        await okuyucu.ReadLineAsync(belirteci);
 
-                    if (mesaj == null) break;
+                    if (mesaj == null)
+                        break;
 
-                    MesajAlindi?.Invoke(mesaj);
+                    if (mesaj.StartsWith("KULLANICILAR|"))
+                    {
+                        KullaniciListesiAlindi?.Invoke(
+                            mesaj.Substring(13));
+                    }
+                    else if (mesaj.StartsWith("HATA|"))
+                    {
+                        MesajAlindi?.Invoke(
+                            "[HATA] " + mesaj.Substring(5));
+                    }
+                    else if (mesaj.StartsWith("ODA_OK|"))
+                    {
+                        MesajAlindi?.Invoke(
+                            "[SİSTEM] " +
+                            mesaj.Substring(7) +
+                            " odasına katıldınız.");
+                    }
+                    else
+                    {
+                        MesajAlindi?.Invoke(mesaj);
+                    }
                 }
             }
             catch (OperationCanceledException)
-            {
-                //Bağlantı kullanıcı tarafından kesilirse
+            { //Bağlantı kullanıcı tarafından kesilirse
             }
             catch (IOException)
-            {
-                //Sunucu bağlantısı kesilmiş ise
+            { //Sunucu bağlantısı kesilmiş ise
             }
             catch (ObjectDisposedException)
-            {
-                //Bağlantı kapatılmış ise
+            { //Bağlantı kapatılmış ise
             }
             finally
             {
-                if (!iptalBelirteci.IsCancellationRequested)
+                if (!belirteci.IsCancellationRequested)
                 {
-                    BaglantiDurumuDegisti?.Invoke("Sunucu bağlantısı kesildi.");
+                    BaglantiDurumuDegisti?.Invoke(
+                        "Sunucu bağlantısı kesildi.");
 
                     BaglantiyiKes();
                 }
             }
         }
 
-        //Sunucuya mesaj gönderme
-        public async Task MesajGonderAsync(string mesaj)
+
+        private async Task SatirGonderAsync(string mesaj)
         {
-            if (!BagliMi || yazici == null)
-            {
-                throw new InvalidOperationException("Sunucuya bağlı değilsiniz!");
-            }
-
-            if (string.IsNullOrWhiteSpace(mesaj)) return;
-
             await gondermeKilidi.WaitAsync();
 
             try
             {
-                await yazici.WriteLineAsync("MESAJ|" + mesaj);
+                if (yazici == null)
+                    throw new InvalidOperationException(
+                        "Bağlantı bulunamadı.");
+
+                await yazici.WriteLineAsync(mesaj);
             }
             finally
             {
                 gondermeKilidi.Release();
             }
         }
+
+
+        //Sunucuya mesaj gönderme
+        public Task MesajGonderAsync(string mesaj)
+        {
+            return SatirGonderAsync("MESAJ|" + mesaj);
+        }
+
+        public Task OzelMesajGonderAsync(
+            string alici, string mesaj)
+        {
+            return SatirGonderAsync(
+                "OZEL|" + alici + "|" + mesaj);
+        }
+
+        public Task OdayaKatilAsync(string oda)
+        {
+            return SatirGonderAsync("ODA|" + oda);
+        }
+
 
         //Bağlantıyı bitir
         public void BaglantiyiKes()
@@ -130,7 +174,6 @@ namespace ChatIstemci
                 iptalKaynak?.Cancel();
 
                 istemci?.Close();
-
                 okuyucu?.Dispose();
                 yazici?.Dispose();
 
@@ -141,9 +184,9 @@ namespace ChatIstemci
                 yazici = null;
                 iptalKaynak = null;
             }
-            catch(Exception hata)
+            catch (Exception hata)
             {
-                MesajAlindi?.Invoke("Bağlantı kesme hatası: " + hata.Message);
+                MesajAlindi?.Invoke(hata.Message);
             }
         }
     }

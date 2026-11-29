@@ -1,107 +1,136 @@
-﻿namespace ChatSunucu
+﻿
+namespace ChatSunucu
 {
     partial class Form1
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        private System.Windows.Forms.Label lblBaslik;
+        private System.Windows.Forms.Label lblDurum;
+        private System.Windows.Forms.Label lblKullaniciBaslik;
+        private System.Windows.Forms.Label lblLogBaslik;
+
+        private System.Windows.Forms.Button btnBaslat;
+        private System.Windows.Forms.Button btnDurdur;
+
+        private System.Windows.Forms.ListBox lstKullanicilar;
+        private System.Windows.Forms.RichTextBox rtbMesajlar;
+
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
+            if (disposing && components != null)
                 components.Dispose();
-            }
+
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            btnBaslat = new Button();
-            btnDurdur = new Button();
-            lblDurum = new Label();
-            lstKullanicilar = new ListBox();
-            rtbMesajlar = new RichTextBox();
+            components = new System.ComponentModel.Container();
+
+            lblBaslik = new System.Windows.Forms.Label();
+            lblDurum = new System.Windows.Forms.Label();
+            lblKullaniciBaslik = new System.Windows.Forms.Label();
+            lblLogBaslik = new System.Windows.Forms.Label();
+
+            btnBaslat = new System.Windows.Forms.Button();
+            btnDurdur = new System.Windows.Forms.Button();
+
+            lstKullanicilar = new System.Windows.Forms.ListBox();
+            rtbMesajlar = new System.Windows.Forms.RichTextBox();
+
             SuspendLayout();
-            // 
-            // btnBaslat
-            // 
-            btnBaslat.Location = new Point(201, 45);
-            btnBaslat.Name = "btnBaslat";
-            btnBaslat.Size = new Size(119, 27);
-            btnBaslat.TabIndex = 0;
-            btnBaslat.Text = "Sunucuyu Başlat";
-            btnBaslat.UseVisualStyleBackColor = true;
-            btnBaslat.Click += btnBaslat_Click;
-            // 
-            // btnDurdur
-            // 
-            btnDurdur.Location = new Point(326, 45);
-            btnDurdur.Name = "btnDurdur";
-            btnDurdur.Size = new Size(129, 27);
-            btnDurdur.TabIndex = 1;
-            btnDurdur.Text = "Sunucuyu Durdur";
-            btnDurdur.UseVisualStyleBackColor = true;
-            btnDurdur.Click += btnDurdur_Click;
-            // 
-            // lblDurum
-            // 
-            lblDurum.AutoSize = true;
-            lblDurum.Location = new Point(12, 28);
-            lblDurum.Name = "lblDurum";
-            lblDurum.Size = new Size(82, 15);
-            lblDurum.TabIndex = 2;
-            lblDurum.Text = "Sunucu Kapalı";
-            // 
-            // lstKullanicilar
-            // 
-            lstKullanicilar.FormattingEnabled = true;
-            lstKullanicilar.Location = new Point(12, 48);
-            lstKullanicilar.Name = "lstKullanicilar";
-            lstKullanicilar.Size = new Size(172, 364);
-            lstKullanicilar.TabIndex = 3;
-            // 
-            // rtbMesajlar
-            // 
-            rtbMesajlar.Location = new Point(201, 78);
-            rtbMesajlar.Name = "rtbMesajlar";
-            rtbMesajlar.Size = new Size(254, 334);
-            rtbMesajlar.TabIndex = 4;
-            rtbMesajlar.Text = "";
-            // 
+
             // Form1
-            // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(476, 443);
-            Controls.Add(rtbMesajlar);
-            Controls.Add(lstKullanicilar);
-            Controls.Add(lblDurum);
-            Controls.Add(btnDurdur);
-            Controls.Add(btnBaslat);
-            Name = "Form1";
-            Text = "Form1";
+            Text = "Chat Sunucu Yönetimi";
+            ClientSize = new System.Drawing.Size(850, 580);
+            StartPosition =
+                System.Windows.Forms.FormStartPosition.CenterScreen;
+
+            BackColor = System.Drawing.Color.FromArgb(240, 244, 248);
+            Font = new System.Drawing.Font("Segoe UI", 10F);
+
+            // lblBaslik
+            lblBaslik.Text = "CHAT SUNUCU YÖNETİM PANELİ";
+            lblBaslik.Location = new System.Drawing.Point(25, 20);
+            lblBaslik.Size = new System.Drawing.Size(700, 40);
+            lblBaslik.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Bold);
+            lblBaslik.ForeColor = System.Drawing.Color.FromArgb(30, 45, 75);
+
+            // lblDurum
+            lblDurum.Text = "Sunucu Kapalı";
+            lblDurum.Location = new System.Drawing.Point(30, 85);
+            lblDurum.Size = new System.Drawing.Size(250, 30);
+            lblDurum.Font = new System.Drawing.Font(
+                "Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            lblDurum.ForeColor = System.Drawing.Color.Firebrick;
+
+            // btnBaslat
+            btnBaslat.Text = "SUNUCUYU BAŞLAT";
+            btnBaslat.Location = new System.Drawing.Point(30, 135);
+            btnBaslat.Size = new System.Drawing.Size(190, 45);
+            btnBaslat.BackColor = System.Drawing.Color.FromArgb(34, 197, 94);
+            btnBaslat.ForeColor = System.Drawing.Color.White;
+            btnBaslat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnBaslat.FlatAppearance.BorderSize = 0;
+            btnBaslat.Cursor = System.Windows.Forms.Cursors.Hand;
+            btnBaslat.Click += btnBaslat_Click;
+
+            // btnDurdur
+            btnDurdur.Text = "SUNUCUYU DURDUR";
+            btnDurdur.Location = new System.Drawing.Point(235, 135);
+            btnDurdur.Size = new System.Drawing.Size(190, 45);
+            btnDurdur.BackColor = System.Drawing.Color.FromArgb(239, 68, 68);
+            btnDurdur.ForeColor = System.Drawing.Color.White;
+            btnDurdur.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnDurdur.FlatAppearance.BorderSize = 0;
+            btnDurdur.Cursor = System.Windows.Forms.Cursors.Hand;
+            btnDurdur.Click += btnDurdur_Click;
+
+            // lblKullaniciBaslik
+            lblKullaniciBaslik.Text = "BAĞLI KULLANICILAR";
+            lblKullaniciBaslik.Location = new System.Drawing.Point(30, 220);
+            lblKullaniciBaslik.Size = new System.Drawing.Size(340, 30);
+            lblKullaniciBaslik.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            lblKullaniciBaslik.ForeColor = System.Drawing.Color.FromArgb(30, 45, 75);
+
+            // lstKullanicilar
+            lstKullanicilar.Location = new System.Drawing.Point(30, 260);
+            lstKullanicilar.Size = new System.Drawing.Size(340, 270);
+            lstKullanicilar.BackColor = System.Drawing.Color.White;
+            lstKullanicilar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+
+            // lblLogBaslik
+            lblLogBaslik.Text = "SUNUCU İŞLEM GEÇMİŞİ";
+            lblLogBaslik.Location = new System.Drawing.Point(400, 220);
+            lblLogBaslik.Size = new System.Drawing.Size(400, 30);
+            lblLogBaslik.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            lblLogBaslik.ForeColor = System.Drawing.Color.FromArgb(30, 45, 75);
+
+            // rtbMesajlar
+            rtbMesajlar.Location = new System.Drawing.Point(400, 260);
+            rtbMesajlar.Size = new System.Drawing.Size(420, 270);
+            rtbMesajlar.ReadOnly = true;
+            rtbMesajlar.BackColor = System.Drawing.Color.White;
+            rtbMesajlar.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
+            rtbMesajlar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            rtbMesajlar.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+
+            
+            Controls.AddRange(new System.Windows.Forms.Control[]
+            {
+                lblBaslik,
+                lblDurum,
+                btnBaslat,
+                btnDurdur,
+                lblKullaniciBaslik,
+                lstKullanicilar,
+                lblLogBaslik,
+                rtbMesajlar
+            });
+
             ResumeLayout(false);
             PerformLayout();
         }
-
-        #endregion
-
-        private Button btnBaslat;
-        private Button btnDurdur;
-        private Label lblDurum;
-        private ListBox lstKullanicilar;
-        private RichTextBox rtbMesajlar;
     }
 }

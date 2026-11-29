@@ -9,112 +9,149 @@ namespace ChatIstemci
 
             istemciYonetici = new IstemciYonetici();
 
-            istemciYonetici.MesajAlindi += MesajiEkranaYaz;
+            istemciYonetici.MesajAlindi += MesajiGoster;
 
-            istemciYonetici.BaglantiDurumuDegisti += BaglantiDurumunuGoster;
+            istemciYonetici.BaglantiDurumuDegisti += DurumuGoster;
 
-            btnBaglantiyiKes.Enabled = false;
-            btnMesajGonder.Enabled = false;
+            istemciYonetici.KullaniciListesiAlindi += KullaniciListesiniGoster;
+
+            cmbOda.Items.AddRange(new object[]
+            {
+                "Genel",
+                "Yazilim",
+                "Oyun",
+                "Muhabbet"
+            });
+            
+            cmbOda.SelectedIndex = 0;
+
+            BaglantiButonlariniAyarla(false);
 
         }
 
-        //Gelen mesajarı sohbet ekranına yaz
-        private void MesajiEkranaYaz(string mesaj)
+        private void MesajiGoster(string mesaj)
         {
             if (InvokeRequired)
             {
-                Invoke(new Action(() => MesajiEkranaYaz(mesaj)));
-
+                Invoke(new Action(() => MesajiGoster(mesaj)));
                 return;
             }
 
-            rtbSohbet.AppendText(mesaj + Environment.NewLine);
+            rtbSohbet.AppendText(
+                mesaj + Environment.NewLine);
         }
 
-        //Bağlantı durumunu göster
-        private void BaglantiDurumunuGoster(string durum)
+        private void DurumuGoster(string durum)
         {
             if (InvokeRequired)
             {
-                Invoke(new Action(() => BaglantiDurumunuGoster(durum)));
-
+                Invoke(new Action(() => DurumuGoster(durum)));
                 return;
             }
 
             lblDurum.Text = durum;
 
-            if (durum == "Sunucuya bağlanıldı")
-            {
-                lblDurum.ForeColor = System.Drawing.Color.Green;
-            }
-            else
-            {
-                lblDurum.ForeColor = System.Drawing.Color.Red;
+            lblDurum.ForeColor =
+                durum == "Sunucuya bağlanıldı."
+                ? Color.ForestGreen
+                : Color.Firebrick;
 
-                btnBaglan.Enabled = true;
-                btnBaglantiyiKes.Enabled = false;
-                btnMesajGonder.Enabled = false;
-                txtKullaniciAdi.Enabled = true;
-                txtIpAdresi.Enabled = true;
+            if (durum != "Sunucuya bağlanıldı.")
+                BaglantiButonlariniAyarla(false);
+                lstKullanicilar.Items.Clear();
+        }
+
+        private void KullaniciListesiniGoster(string liste)
+        {
+            if (InvokeRequired)
+            {
+                Invoke(new Action(() => KullaniciListesiniGoster(liste)));
+                return;
+            }
+
+            lstKullanicilar.Items.Clear();
+
+            if (!string.IsNullOrWhiteSpace(liste))
+            {
+                string[] kullanicilar = liste.Split(',',StringSplitOptions.RemoveEmptyEntries);
+
+                foreach (string kullanici in kullanicilar)
+                {
+                    lstKullanicilar.Items.Add(kullanici.Trim());
+                }
             }
         }
+
+        private void BaglantiButonlariniAyarla(bool bagli)
+        {
+            btnBaglan.Enabled = !bagli;
+            btnBaglantiyiKes.Enabled = bagli;
+
+            btnMesajGonder.Enabled = bagli;
+            btnOzelGonder.Enabled = bagli;
+            btnOdayaKatil.Enabled = bagli;
+
+            txtIpAdresi.Enabled = !bagli;
+            txtKullaniciAdi.Enabled = !bagli;
+            cmbOda.Enabled = bagli;
+        }
+
+
 
         //Sunucuya bağlan
         private async void btnBaglan_Click(object sender, EventArgs e)
         {
             try
             {
-                string ipAdresi = txtIpAdresi.Text.Trim();
-                string kullaniciAdi = txtKullaniciAdi.Text.Trim();
+                string kullaniciAdi =
+                    txtKullaniciAdi.Text.Trim();
 
-                if (string.IsNullOrWhiteSpace(kullaniciAdi))
+                if (string.IsNullOrWhiteSpace(kullaniciAdi) ||
+                    kullaniciAdi.Contains('|') ||
+                    kullaniciAdi.Contains(','))
                 {
-                    MessageBox.Show("Lütfen kullanıcı adı giriniz(Boş bırakılamaz!).");
+                    MessageBox.Show(
+                        "Geçerli bir kullanıcı adı giriniz.");
+
+                    return;
+                }
+
+                string ipAdresi = txtIpAdresi.Text.Trim();
+
+                string oda = cmbOda.Text.Trim();
+
+                if (string.IsNullOrWhiteSpace(oda) ||
+                    oda.Contains('|'))
+                {
+                    MessageBox.Show("Geçerli bir oda seçiniz.");
                     return;
                 }
 
                 btnBaglan.Enabled = false;
 
-                await istemciYonetici.BaglanAsync(ipAdresi, 5000, kullaniciAdi);
-                
-                btnBaglantiyiKes.Enabled = true;
-                btnMesajGonder.Enabled = true;
+                await istemciYonetici.BaglanAsync(
+                    ipAdresi, 5000, kullaniciAdi, oda);
 
-                txtKullaniciAdi.Enabled = false;
-                txtIpAdresi.Enabled = false;
+                BaglantiButonlariniAyarla(true);
             }
             catch (Exception hata)
             {
-                MessageBox.Show("Bağlantı kurulamadı: " + hata.Message);
+                MessageBox.Show(
+                    "Bağlantı hatası: " + hata.Message);
 
-                btnBaglan.Enabled = true;
+                BaglantiButonlariniAyarla(false);
             }
         }
 
-        //Bağlatnı kes
-        private void btnBaglantiyiKes_Click(object sender, EventArgs e)
-        {
-            istemciYonetici.BaglantiyiKes();
-
-            lblDurum.Text = "Bağlantı Yok";
-            lblDurum.ForeColor = System.Drawing.Color.Red;
-
-            btnBaglan.Enabled = true;
-            btnBaglantiyiKes.Enabled = false;
-            btnMesajGonder.Enabled = false;
-
-            txtKullaniciAdi.Enabled = true;
-            txtIpAdresi.Enabled = true;
-        }
-
-        //Mesajı gönderiyoruz
-        private async void btnMesajGonder_Click(object sender, EventArgs e)
+        private async void btnMesajGonder_Click(
+            object sender, EventArgs e)
         {
             try
             {
                 string mesaj = txtMesaj.Text.Trim();
 
-                if (string.IsNullOrWhiteSpace(mesaj)) return;
+                if (string.IsNullOrWhiteSpace(mesaj))
+                    return;
 
                 await istemciYonetici.MesajGonderAsync(mesaj);
 
@@ -123,26 +160,91 @@ namespace ChatIstemci
             }
             catch (Exception hata)
             {
-                MessageBox.Show("Mesaj gönderilemedi: " + hata.Message);
+                MessageBox.Show(hata.Message);
             }
         }
 
-        //Enter'a bastığımızda mesaj göndersin
-        private void txtMesaj_KeyDown(object sender, KeyEventArgs e)
+        private async void btnOzelGonder_Click(
+            object sender, EventArgs e)
         {
-            if(e.KeyCode == Keys.Enter)
+            try
             {
-                e.SuppressKeyPress = true;
+                string alici = txtOzelAlici.Text.Trim();
+                string mesaj = txtOzelMesaj.Text.Trim();
 
-                if (btnMesajGonder.Enabled) btnMesajGonder.PerformClick();
+                if (string.IsNullOrWhiteSpace(alici) ||
+                    string.IsNullOrWhiteSpace(mesaj))
+                {
+                    MessageBox.Show(
+                        "Alıcı ve mesaj alanlarını doldurunuz.");
+
+                    return;
+                }
+
+                if (alici.Contains('|'))
+                {
+                    MessageBox.Show("Geçersiz alıcı adı.");
+                    return;
+                }
+
+                await istemciYonetici.OzelMesajGonderAsync(
+                    alici, mesaj);
+
+                txtOzelMesaj.Clear();
+            }
+            catch (Exception hata)
+            {
+                MessageBox.Show(hata.Message);
             }
         }
 
-        protected override void OnFormClosing(FormClosingEventArgs e)
+        private async void btnOdayaKatil_Click(
+            object sender, EventArgs e)
+        {
+            try
+            {
+                string oda = cmbOda.Text.Trim();
+
+                if (string.IsNullOrWhiteSpace(oda) ||
+                    oda.Contains('|'))
+                    return;
+
+                await istemciYonetici.OdayaKatilAsync(oda);
+            }
+            catch (Exception hata)
+            {
+                MessageBox.Show(hata.Message);
+            }
+        }
+
+        private void btnBaglantiyiKes_Click(
+            object sender, EventArgs e)
+        {
+            istemciYonetici.BaglantiyiKes();
+
+            lblDurum.Text = "Bağlantı Yok";
+            lblDurum.ForeColor = Color.Firebrick;
+
+            lstKullanicilar.Items.Clear();
+
+            BaglantiButonlariniAyarla(false);
+        }
+
+        protected override void OnFormClosing(
+            FormClosingEventArgs e)
         {
             istemciYonetici.BaglantiyiKes();
 
             base.OnFormClosing(e);
+        }
+
+        private void txtMesaj_KeyDown(object sender, KeyEventArgs e)
+        {
+            if(e.KeyCode == Keys.Enter)
+    {
+                e.SuppressKeyPress = true;
+                btnMesajGonder.PerformClick();
+            }
         }
     }
 }
