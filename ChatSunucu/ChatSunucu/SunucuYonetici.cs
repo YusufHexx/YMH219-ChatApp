@@ -104,7 +104,7 @@ namespace ChatSunucu
 
                         if (gelenMesaj == null) break;
 
-                        if (gelenMesaj.StartsWith("MESAJJ|"))
+                        if (gelenMesaj.StartsWith("MESAJ|"))
                         {
                             string icerik = gelenMesaj.Substring(6);
 
