@@ -36,7 +36,7 @@ Harici NuGet paketi kullanılmamıştır.
 
 1. Depoyu klonlayın ve çözümü Visual Studio ile açın.
    ```
-   git clone https://github.com/<kullanici-adi>/YMH219-ChatApp.git
+   git clone https://github.com/YusufHexx/YMH219-ChatApp
    ```
 2. **ChatSunucu** projesini çalıştırıp **Başlat** butonuna basın. Sunucu 5000 portunda dinlemeye başlar ve durum etiketi "Sunucu Aktif" olur.
 3. **ChatIstemci** projesini çalıştırın. Birden fazla istemci açmak için Visual Studio'da projeye sağ tıklayıp *Debug > Start New Instance* seçeneğini kullanın. Derlenmiş `.exe` dosyasını birden fazla kez çalıştırmak da olur.
