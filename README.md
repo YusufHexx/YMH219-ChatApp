@@ -10,8 +10,8 @@ TCP üzerinden çalışan, odalı ve özel mesaj destekli bir istemci-sunucu soh
 ## Ekran Görüntüleri
 
 ### Sunucu ve iki istemci birlikte çalışırken
-![Genel görünüm](screenshots/01-genel-gorunum.png)
-![Genel görünüm2](screenshots/01-genel-gorunum2.png)
+![Genel görünüm](screenshots/01-genel-gorunum0.png)
+
 
 ### Özel mesajlaşma(Mesaj 3. bir kişinin chat ekranında gözükmez(ÖZEL kodlu).)
 ![Özel mesaj](screenshots/02-ozel-mesaj.png)
