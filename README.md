@@ -20,7 +20,7 @@ TCP üzerinden çalışan, odalı ve özel mesaj destekli bir istemci-sunucu soh
 ![Kullanıcı adı kontrolü](screenshots/03-ayni-kullanici-adi.png)
 
 ### Sunucu bağlantısı koptuğunda istemcinin durumu
-![Bağlantı kesildi](docs/screenshots/04-baglanti-kesildi.png)
+![Bağlantı kesildi](screenshots/04-baglanti-kesildi.png)
 -----------------------------------------------------------------------
 ## Kullanılan Teknolojiler
 
