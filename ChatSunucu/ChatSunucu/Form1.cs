@@ -3,6 +3,8 @@ namespace ChatSunucu
     public partial class Form1 : Form
     {
         private SunucuYonetici sunucuYonetici;
+
+        
         public Form1()
         {
             InitializeComponent();
@@ -15,7 +17,8 @@ namespace ChatSunucu
             btnDurdur.Enabled = false;
         }
 
-        //Sunucu mesajlarını ekranda gösteriyoruz
+        // Sunucu mesajlarını ekranda gösteriyoruz
+        // (başka thread'den geldiği için Invoke ile UI thread'ine geçiyoruz)
         private void SunucuMesajiGeldi(string mesaj)
         {
             if (InvokeRequired)
@@ -27,7 +30,7 @@ namespace ChatSunucu
             rtbMesajlar.AppendText(mesaj + Environment.NewLine);
         }
 
-        //Bağlı kullanıcıları listeliyoruz
+        // Bağlı kullanıcıları listeliyoruz
         private void KullaniciListesiniGoster(string liste)
         {
             if (InvokeRequired)
@@ -46,7 +49,7 @@ namespace ChatSunucu
             }
         }
 
-        // Sunucuyu başlat
+        // Başlat butonuna basılınca sunucuyu 5000 portunda açar
         private async void btnBaslat_Click(object sender, EventArgs e)
         {
             try
@@ -63,7 +66,7 @@ namespace ChatSunucu
             }
         }
 
-        // Sunucuyu durdur
+        // Durdur butonuna basılınca sunucuyu kapatır, butonları eski haline getirir
         private void btnDurdur_Click(object sender, EventArgs e)
         {
             sunucuYonetici.Durdur();

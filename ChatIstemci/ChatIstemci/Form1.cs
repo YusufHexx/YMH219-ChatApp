@@ -3,6 +3,9 @@ namespace ChatIstemci
     public partial class Form1 : Form
     {
         private IstemciYonetici istemciYonetici;
+
+        // Form açılınca oda listesini doldur
+        // ve butonları "bağlı değil" haline getir
         public Form1()
         {
             InitializeComponent();
@@ -15,20 +18,16 @@ namespace ChatIstemci
 
             istemciYonetici.KullaniciListesiAlindi += KullaniciListesiniGoster;
 
-            cmbOda.Items.AddRange(new object[]
-            {
-                "Genel",
-                "Yazilim",
-                "Oyun",
-                "Muhabbet"
-            });
-            
+            cmbOda.Items.AddRange(new object[] { "Genel", "Yazilim", "Oyun", "Muhabbet"});
+
             cmbOda.SelectedIndex = 0;
 
             BaglantiButonlariniAyarla(false);
 
         }
 
+        // Gelen mesajı sohbet kutusuna ekler
+        // (başka thread'den çağrılabildiği için Invoke kontrolü var)
         private void MesajiGoster(string mesaj)
         {
             if (InvokeRequired)
@@ -37,10 +36,10 @@ namespace ChatIstemci
                 return;
             }
 
-            rtbSohbet.AppendText(
-                mesaj + Environment.NewLine);
+            rtbSohbet.AppendText(mesaj + Environment.NewLine);
         }
 
+        // Bağlantı durumunu etikette göster
         private void DurumuGoster(string durum)
         {
             if (InvokeRequired)
@@ -51,16 +50,13 @@ namespace ChatIstemci
 
             lblDurum.Text = durum;
 
-            lblDurum.ForeColor =
-                durum == "Sunucuya bağlanıldı."
-                ? Color.ForestGreen
-                : Color.Firebrick;
+            lblDurum.ForeColor = durum == "Sunucuya bağlanıldı." ? Color.ForestGreen : Color.Firebrick;
 
             if (durum != "Sunucuya bağlanıldı.")
                 BaglantiButonlariniAyarla(false);
-                lstKullanicilar.Items.Clear();
         }
 
+        // Sunucudan gelen isimler şeklindeki listeyi ListBox'a doldurduk
         private void KullaniciListesiniGoster(string liste)
         {
             if (InvokeRequired)
@@ -73,7 +69,7 @@ namespace ChatIstemci
 
             if (!string.IsNullOrWhiteSpace(liste))
             {
-                string[] kullanicilar = liste.Split(',',StringSplitOptions.RemoveEmptyEntries);
+                string[] kullanicilar = liste.Split(',', StringSplitOptions.RemoveEmptyEntries);
 
                 foreach (string kullanici in kullanicilar)
                 {
@@ -82,6 +78,7 @@ namespace ChatIstemci
             }
         }
 
+        // Bağlı olup olmamaya göre hangi buton ve kutuların açık olacağı
         private void BaglantiButonlariniAyarla(bool bagli)
         {
             btnBaglan.Enabled = !bagli;
@@ -98,20 +95,16 @@ namespace ChatIstemci
 
 
 
-        //Sunucuya bağlan
+        // Bağlan butonu
         private async void btnBaglan_Click(object sender, EventArgs e)
         {
             try
             {
-                string kullaniciAdi =
-                    txtKullaniciAdi.Text.Trim();
+                string kullaniciAdi = txtKullaniciAdi.Text.Trim();
 
-                if (string.IsNullOrWhiteSpace(kullaniciAdi) ||
-                    kullaniciAdi.Contains('|') ||
-                    kullaniciAdi.Contains(','))
+                if (string.IsNullOrWhiteSpace(kullaniciAdi) || kullaniciAdi.Contains('|') || kullaniciAdi.Contains(','))
                 {
-                    MessageBox.Show(
-                        "Geçerli bir kullanıcı adı giriniz.");
+                    MessageBox.Show("Geçerli bir kullanıcı adı giriniz.");
 
                     return;
                 }
@@ -129,8 +122,7 @@ namespace ChatIstemci
 
                 btnBaglan.Enabled = false;
 
-                await istemciYonetici.BaglanAsync(
-                    ipAdresi, 5000, kullaniciAdi, oda);
+                await istemciYonetici.BaglanAsync(ipAdresi, 5000, kullaniciAdi, oda);
 
                 BaglantiButonlariniAyarla(true);
             }
@@ -143,15 +135,14 @@ namespace ChatIstemci
             }
         }
 
-        private async void btnMesajGonder_Click(
-            object sender, EventArgs e)
+        //Yazılan mesajı yolla, kutuyu temizle
+        private async void btnMesajGonder_Click(object sender, EventArgs e)
         {
             try
             {
                 string mesaj = txtMesaj.Text.Trim();
 
-                if (string.IsNullOrWhiteSpace(mesaj))
-                    return;
+                if (string.IsNullOrWhiteSpace(mesaj)) return;
 
                 await istemciYonetici.MesajGonderAsync(mesaj);
 
@@ -164,19 +155,17 @@ namespace ChatIstemci
             }
         }
 
-        private async void btnOzelGonder_Click(
-            object sender, EventArgs e)
+        // Özel mesaj , alıcı ve mesaj doluysa yollasın diye kontrol ediyoruz
+        private async void btnOzelGonder_Click(object sender, EventArgs e)
         {
             try
             {
                 string alici = txtOzelAlici.Text.Trim();
                 string mesaj = txtOzelMesaj.Text.Trim();
 
-                if (string.IsNullOrWhiteSpace(alici) ||
-                    string.IsNullOrWhiteSpace(mesaj))
+                if (string.IsNullOrWhiteSpace(alici) || string.IsNullOrWhiteSpace(mesaj))
                 {
-                    MessageBox.Show(
-                        "Alıcı ve mesaj alanlarını doldurunuz.");
+                    MessageBox.Show("Alıcı ve mesaj alanlarını doldurunuz.");
 
                     return;
                 }
@@ -187,8 +176,7 @@ namespace ChatIstemci
                     return;
                 }
 
-                await istemciYonetici.OzelMesajGonderAsync(
-                    alici, mesaj);
+                await istemciYonetici.OzelMesajGonderAsync(alici, mesaj);
 
                 txtOzelMesaj.Clear();
             }
@@ -198,15 +186,14 @@ namespace ChatIstemci
             }
         }
 
-        private async void btnOdayaKatil_Click(
-            object sender, EventArgs e)
+        // ComboBox'ta seçili odaya geçmek için sunucuya istek yolla
+        private async void btnOdayaKatil_Click(object sender, EventArgs e)
         {
             try
             {
                 string oda = cmbOda.Text.Trim();
 
-                if (string.IsNullOrWhiteSpace(oda) ||
-                    oda.Contains('|'))
+                if (string.IsNullOrWhiteSpace(oda) || oda.Contains('|'))
                     return;
 
                 await istemciYonetici.OdayaKatilAsync(oda);
@@ -217,8 +204,8 @@ namespace ChatIstemci
             }
         }
 
-        private void btnBaglantiyiKes_Click(
-            object sender, EventArgs e)
+        
+        private void btnBaglantiyiKes_Click(object sender, EventArgs e)
         {
             istemciYonetici.BaglantiyiKes();
 
@@ -230,18 +217,19 @@ namespace ChatIstemci
             BaglantiButonlariniAyarla(false);
         }
 
-        protected override void OnFormClosing(
-            FormClosingEventArgs e)
+        // Form kapanırken bağlantıyı kapa
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             istemciYonetici.BaglantiyiKes();
 
             base.OnFormClosing(e);
         }
 
+        //  Enter ile mesaj gönderiyoruz
         private void txtMesaj_KeyDown(object sender, KeyEventArgs e)
         {
-            if(e.KeyCode == Keys.Enter)
-    {
+            if (e.KeyCode == Keys.Enter)
+            {
                 e.SuppressKeyPress = true;
                 btnMesajGonder.PerformClick();
             }

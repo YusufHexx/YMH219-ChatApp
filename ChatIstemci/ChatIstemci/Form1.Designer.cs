@@ -44,206 +44,273 @@ namespace ChatIstemci
 
         private void InitializeComponent()
         {
-            lblBaslik = new System.Windows.Forms.Label();
-            lblIp = new System.Windows.Forms.Label();
-            lblKullanici = new System.Windows.Forms.Label();
-            lblDurum = new System.Windows.Forms.Label();
-            lblOda = new System.Windows.Forms.Label();
-            lblKullanicilar = new System.Windows.Forms.Label();
-            lblOzelBaslik = new System.Windows.Forms.Label();
-
-            txtIpAdresi = new System.Windows.Forms.TextBox();
-            txtKullaniciAdi = new System.Windows.Forms.TextBox();
-            txtMesaj = new System.Windows.Forms.TextBox();
-            txtOzelAlici = new System.Windows.Forms.TextBox();
-            txtOzelMesaj = new System.Windows.Forms.TextBox();
-
-            cmbOda = new System.Windows.Forms.ComboBox();
-
-            rtbSohbet = new System.Windows.Forms.RichTextBox();
-            lstKullanicilar = new System.Windows.Forms.ListBox();
-
-            btnBaglan = new System.Windows.Forms.Button();
-            btnBaglantiyiKes = new System.Windows.Forms.Button();
-            btnMesajGonder = new System.Windows.Forms.Button();
-            btnOzelGonder = new System.Windows.Forms.Button();
-            btnOdayaKatil = new System.Windows.Forms.Button();
-
+            lblBaslik = new Label();
+            lblIp = new Label();
+            lblKullanici = new Label();
+            lblDurum = new Label();
+            lblOda = new Label();
+            lblKullanicilar = new Label();
+            lblOzelBaslik = new Label();
+            txtIpAdresi = new TextBox();
+            txtKullaniciAdi = new TextBox();
+            txtMesaj = new TextBox();
+            txtOzelAlici = new TextBox();
+            txtOzelMesaj = new TextBox();
+            cmbOda = new ComboBox();
+            rtbSohbet = new RichTextBox();
+            lstKullanicilar = new ListBox();
+            btnBaglan = new Button();
+            btnBaglantiyiKes = new Button();
+            btnMesajGonder = new Button();
+            btnOzelGonder = new Button();
+            btnOdayaKatil = new Button();
             SuspendLayout();
+            // 
             // lblBaslik
-            lblBaslik.Text = "CHAT UYGULAMASI";
-            lblBaslik.Location = new System.Drawing.Point(25, 15);
-            lblBaslik.Size = new System.Drawing.Size(450, 35);
-            lblBaslik.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Bold);
-            lblBaslik.ForeColor = System.Drawing.Color.FromArgb(30, 45, 75);
-
+            // 
+            lblBaslik.Font = new Font("Segoe UI", 19F, FontStyle.Bold);
+            lblBaslik.ForeColor = Color.FromArgb(30, 45, 75);
+            lblBaslik.Location = new Point(25, 15);
+            lblBaslik.Name = "lblBaslik";
+            lblBaslik.Size = new Size(450, 35);
+            lblBaslik.TabIndex = 0;
+            lblBaslik.Text = "Chat Uygulaması";
+            // 
             // lblIp
+            // 
+            lblIp.ForeColor = Color.FromArgb(55, 65, 81);
+            lblIp.Location = new Point(25, 75);
+            lblIp.Name = "lblIp";
+            lblIp.Size = new Size(100, 25);
+            lblIp.TabIndex = 1;
             lblIp.Text = "Sunucu IP:";
-            lblIp.Location = new System.Drawing.Point(25, 75);
-            lblIp.Size = new System.Drawing.Size(100, 25);
-            lblIp.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-
-            // txtIpAdresi
-            txtIpAdresi.Location = new System.Drawing.Point(125, 72);
-            txtIpAdresi.Size = new System.Drawing.Size(145, 30);
-            txtIpAdresi.Text = "127.0.0.1";
-
+            // 
             // lblKullanici
+            // 
+            lblKullanici.ForeColor = Color.FromArgb(55, 65, 81);
+            lblKullanici.Location = new Point(293, 75);
+            lblKullanici.Name = "lblKullanici";
+            lblKullanici.Size = new Size(90, 25);
+            lblKullanici.TabIndex = 3;
             lblKullanici.Text = "Kullanıcı:";
-            lblKullanici.Location = new System.Drawing.Point(290, 75);
-            lblKullanici.Size = new System.Drawing.Size(90, 25);
-            lblKullanici.ForeColor = System.Drawing.Color.FromArgb(55, 65, 81);
-
-            // txtKullaniciAdi
-            txtKullaniciAdi.Location = new System.Drawing.Point(375, 72);
-            txtKullaniciAdi.Size = new System.Drawing.Size(135, 30);
-
-
-
-            // btnBaglan
-            btnBaglan.Text = "Bağlan";
-            btnBaglan.Location = new System.Drawing.Point(530, 70);
-            btnBaglan.Size = new System.Drawing.Size(105, 35);
-            btnBaglan.BackColor = System.Drawing.Color.FromArgb(34, 197, 94);
-            btnBaglan.ForeColor = System.Drawing.Color.White;
-            btnBaglan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnBaglan.FlatAppearance.BorderSize = 0;
-            btnBaglan.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnBaglan.Click += btnBaglan_Click;
-
-            // btnBaglantiyiKes
-            btnBaglantiyiKes.Text = "Bağlantıyı Kes";
-            btnBaglantiyiKes.Location = new System.Drawing.Point(650, 70);
-            btnBaglantiyiKes.Size = new System.Drawing.Size(130, 35);
-            btnBaglantiyiKes.BackColor = System.Drawing.Color.FromArgb(239, 68, 68);
-            btnBaglantiyiKes.ForeColor = System.Drawing.Color.White;
-            btnBaglantiyiKes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnBaglantiyiKes.FlatAppearance.BorderSize = 0;
-            btnBaglantiyiKes.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnBaglantiyiKes.Click += btnBaglantiyiKes_Click;
-
+            // 
             // lblDurum
+            // 
+            lblDurum.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblDurum.ForeColor = Color.Firebrick;
+            lblDurum.Location = new Point(800, 75);
+            lblDurum.Name = "lblDurum";
+            lblDurum.Size = new Size(175, 25);
+            lblDurum.TabIndex = 7;
             lblDurum.Text = "Bağlantı Yok";
-            lblDurum.Location = new System.Drawing.Point(800, 75);
-            lblDurum.Size = new System.Drawing.Size(175, 25);
-            lblDurum.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            lblDurum.ForeColor = System.Drawing.Color.Firebrick;
-
+            // 
             // lblOda
+            // 
+            lblOda.Location = new Point(25, 125);
+            lblOda.Name = "lblOda";
+            lblOda.Size = new Size(115, 25);
+            lblOda.TabIndex = 8;
             lblOda.Text = "Sohbet Odası:";
-            lblOda.Location = new System.Drawing.Point(25, 125);
-            lblOda.Size = new System.Drawing.Size(115, 25);
-
-            // cmbOda
-            cmbOda.Location = new System.Drawing.Point(140, 122);
-            cmbOda.Size = new System.Drawing.Size(180, 30);
-            cmbOda.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-
-            // btnOdayaKatilL
-            btnOdayaKatil.Text = "Odaya Katıl";
-            btnOdayaKatil.Location = new System.Drawing.Point(335, 120);
-            btnOdayaKatil.Size = new System.Drawing.Size(115, 35);
-            btnOdayaKatil.BackColor = System.Drawing.Color.FromArgb(124, 58, 237);
-            btnOdayaKatil.ForeColor = System.Drawing.Color.White;
-            btnOdayaKatil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnOdayaKatil.FlatAppearance.BorderSize = 0;
-            btnOdayaKatil.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnOdayaKatil.Click += btnOdayaKatil_Click;
-
-            // rtbSohbet
-            rtbSohbet.Location = new System.Drawing.Point(25, 175);
-            rtbSohbet.Size = new System.Drawing.Size(680, 390);
-            rtbSohbet.ReadOnly = true;
-            rtbSohbet.BackColor = System.Drawing.Color.White;
-            rtbSohbet.ForeColor = System.Drawing.Color.FromArgb(31, 41, 55);
-            rtbSohbet.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            rtbSohbet.Font = new System.Drawing.Font("Segoe UI", 10F);
-
+            // 
             // lblKullanicilar
-            lblKullanicilar.Text = "ÇEVRİMİÇİ KULLANICILAR";
-            lblKullanicilar.Location = new System.Drawing.Point(730, 175);
-            lblKullanicilar.Size = new System.Drawing.Size(245, 30);
-            lblKullanicilar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            lblKullanicilar.ForeColor = System.Drawing.Color.FromArgb(30, 45, 75);
-
-            // lstKullanicilar
-            lstKullanicilar.Location = new System.Drawing.Point(730, 210);
-            lstKullanicilar.Size = new System.Drawing.Size(245, 170);
-            lstKullanicilar.BackColor = System.Drawing.Color.White;
-            lstKullanicilar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-
+            // 
+            lblKullanicilar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblKullanicilar.ForeColor = Color.FromArgb(30, 45, 75);
+            lblKullanicilar.Location = new Point(730, 175);
+            lblKullanicilar.Name = "lblKullanicilar";
+            lblKullanicilar.Size = new Size(245, 30);
+            lblKullanicilar.TabIndex = 12;
+            lblKullanicilar.Text = "Odada Bulunan Kullanıcılar";
+            // 
             // lblOzelBaslik
+            // 
+            lblOzelBaslik.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblOzelBaslik.ForeColor = Color.FromArgb(124, 58, 237);
+            lblOzelBaslik.Location = new Point(730, 400);
+            lblOzelBaslik.Name = "lblOzelBaslik";
+            lblOzelBaslik.Size = new Size(245, 30);
+            lblOzelBaslik.TabIndex = 14;
             lblOzelBaslik.Text = "ÖZEL MESAJ";
-            lblOzelBaslik.Location = new System.Drawing.Point(730, 400);
-            lblOzelBaslik.Size = new System.Drawing.Size(245, 30);
-            lblOzelBaslik.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            lblOzelBaslik.ForeColor = System.Drawing.Color.FromArgb(124, 58, 237);
-
-            // txtOzelAlici
-            txtOzelAlici.Location = new System.Drawing.Point(730, 440);
-            txtOzelAlici.Size = new System.Drawing.Size(245, 30);
-            txtOzelAlici.PlaceholderText = "Alıcı kullanıcı adı";
-
-            // txtOzelMesaj
-            txtOzelMesaj.Location = new System.Drawing.Point(730, 480);
-            txtOzelMesaj.Size = new System.Drawing.Size(245, 30);
-            txtOzelMesaj.PlaceholderText = "Özel mesajınız";
-
-            // btnOzelGonder
-            btnOzelGonder.Text = "Özel Mesaj Gönder";
-            btnOzelGonder.Location = new System.Drawing.Point(730, 520);
-            btnOzelGonder.Size = new System.Drawing.Size(245, 40);
-            btnOzelGonder.BackColor = System.Drawing.Color.FromArgb(124, 58, 237);
-            btnOzelGonder.ForeColor = System.Drawing.Color.White;
-            btnOzelGonder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnOzelGonder.FlatAppearance.BorderSize = 0;
-            btnOzelGonder.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnOzelGonder.Click += btnOzelGonder_Click;
-
+            // 
+            // txtIpAdresi
+            // 
+            txtIpAdresi.Location = new Point(125, 72);
+            txtIpAdresi.Name = "txtIpAdresi";
+            txtIpAdresi.Size = new Size(145, 25);
+            txtIpAdresi.TabIndex = 2;
+            txtIpAdresi.Text = "127.0.0.1";
+            // 
+            // txtKullaniciAdi
+            // 
+            txtKullaniciAdi.Location = new Point(389, 70);
+            txtKullaniciAdi.Name = "txtKullaniciAdi";
+            txtKullaniciAdi.Size = new Size(135, 25);
+            txtKullaniciAdi.TabIndex = 4;
+            // 
             // txtMesaj
-            txtMesaj.Location = new System.Drawing.Point(25, 585);
-            txtMesaj.Size = new System.Drawing.Size(540, 35);
+            // 
+            txtMesaj.Location = new Point(25, 585);
+            txtMesaj.Name = "txtMesaj";
             txtMesaj.PlaceholderText = "Mesajınızı yazınız...";
+            txtMesaj.Size = new Size(540, 25);
+            txtMesaj.TabIndex = 18;
             txtMesaj.KeyDown += txtMesaj_KeyDown;
-
-
+            // 
+            // txtOzelAlici
+            // 
+            txtOzelAlici.Location = new Point(730, 440);
+            txtOzelAlici.Name = "txtOzelAlici";
+            txtOzelAlici.PlaceholderText = "Alıcı kullanıcı adı";
+            txtOzelAlici.Size = new Size(245, 25);
+            txtOzelAlici.TabIndex = 15;
+            // 
+            // txtOzelMesaj
+            // 
+            txtOzelMesaj.Location = new Point(730, 480);
+            txtOzelMesaj.Name = "txtOzelMesaj";
+            txtOzelMesaj.PlaceholderText = "Özel mesajınız";
+            txtOzelMesaj.Size = new Size(245, 25);
+            txtOzelMesaj.TabIndex = 16;
+            // 
+            // cmbOda
+            // 
+            cmbOda.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbOda.Location = new Point(140, 122);
+            cmbOda.Name = "cmbOda";
+            cmbOda.Size = new Size(180, 25);
+            cmbOda.TabIndex = 9;
+            // 
+            // rtbSohbet
+            // 
+            rtbSohbet.BackColor = Color.White;
+            rtbSohbet.BorderStyle = BorderStyle.FixedSingle;
+            rtbSohbet.Font = new Font("Segoe UI", 10F);
+            rtbSohbet.ForeColor = Color.FromArgb(31, 41, 55);
+            rtbSohbet.Location = new Point(25, 175);
+            rtbSohbet.Name = "rtbSohbet";
+            rtbSohbet.ReadOnly = true;
+            rtbSohbet.Size = new Size(680, 390);
+            rtbSohbet.TabIndex = 11;
+            rtbSohbet.Text = "";
+            // 
+            // lstKullanicilar
+            // 
+            lstKullanicilar.BackColor = Color.White;
+            lstKullanicilar.BorderStyle = BorderStyle.FixedSingle;
+            lstKullanicilar.Location = new Point(730, 210);
+            lstKullanicilar.Name = "lstKullanicilar";
+            lstKullanicilar.Size = new Size(245, 155);
+            lstKullanicilar.TabIndex = 13;
+            // 
+            // btnBaglan
+            // 
+            btnBaglan.BackColor = Color.FromArgb(34, 197, 94);
+            btnBaglan.Cursor = Cursors.Hand;
+            btnBaglan.FlatAppearance.BorderSize = 0;
+            btnBaglan.FlatStyle = FlatStyle.Flat;
+            btnBaglan.ForeColor = Color.White;
+            btnBaglan.Location = new Point(530, 70);
+            btnBaglan.Name = "btnBaglan";
+            btnBaglan.Size = new Size(105, 35);
+            btnBaglan.TabIndex = 5;
+            btnBaglan.Text = "Bağlan";
+            btnBaglan.UseVisualStyleBackColor = false;
+            btnBaglan.Click += btnBaglan_Click;
+            // 
+            // btnBaglantiyiKes
+            // 
+            btnBaglantiyiKes.BackColor = Color.FromArgb(239, 68, 68);
+            btnBaglantiyiKes.Cursor = Cursors.Hand;
+            btnBaglantiyiKes.FlatAppearance.BorderSize = 0;
+            btnBaglantiyiKes.FlatStyle = FlatStyle.Flat;
+            btnBaglantiyiKes.ForeColor = Color.White;
+            btnBaglantiyiKes.Location = new Point(650, 70);
+            btnBaglantiyiKes.Name = "btnBaglantiyiKes";
+            btnBaglantiyiKes.Size = new Size(130, 35);
+            btnBaglantiyiKes.TabIndex = 6;
+            btnBaglantiyiKes.Text = "Bağlantıyı Kes";
+            btnBaglantiyiKes.UseVisualStyleBackColor = false;
+            btnBaglantiyiKes.Click += btnBaglantiyiKes_Click;
+            // 
             // btnMesajGonder
-            btnMesajGonder.Text = "Mesaj Gönder";
-            btnMesajGonder.Location = new System.Drawing.Point(580, 580);
-            btnMesajGonder.Size = new System.Drawing.Size(125, 40);
-            btnMesajGonder.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
-            btnMesajGonder.ForeColor = System.Drawing.Color.White;
-            btnMesajGonder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            // 
+            btnMesajGonder.BackColor = Color.FromArgb(37, 99, 235);
+            btnMesajGonder.Cursor = Cursors.Hand;
             btnMesajGonder.FlatAppearance.BorderSize = 0;
-            btnMesajGonder.Cursor = System.Windows.Forms.Cursors.Hand;
+            btnMesajGonder.FlatStyle = FlatStyle.Flat;
+            btnMesajGonder.ForeColor = Color.White;
+            btnMesajGonder.Location = new Point(580, 580);
+            btnMesajGonder.Name = "btnMesajGonder";
+            btnMesajGonder.Size = new Size(125, 40);
+            btnMesajGonder.TabIndex = 19;
+            btnMesajGonder.Text = "Mesaj Gönder";
+            btnMesajGonder.UseVisualStyleBackColor = false;
             btnMesajGonder.Click += btnMesajGonder_Click;
-
+            // 
+            // btnOzelGonder
+            // 
+            btnOzelGonder.BackColor = Color.FromArgb(124, 58, 237);
+            btnOzelGonder.Cursor = Cursors.Hand;
+            btnOzelGonder.FlatAppearance.BorderSize = 0;
+            btnOzelGonder.FlatStyle = FlatStyle.Flat;
+            btnOzelGonder.ForeColor = Color.White;
+            btnOzelGonder.Location = new Point(730, 520);
+            btnOzelGonder.Name = "btnOzelGonder";
+            btnOzelGonder.Size = new Size(245, 40);
+            btnOzelGonder.TabIndex = 17;
+            btnOzelGonder.Text = "Özel Mesaj Gönder";
+            btnOzelGonder.UseVisualStyleBackColor = false;
+            btnOzelGonder.Click += btnOzelGonder_Click;
+            // 
+            // btnOdayaKatil
+            // 
+            btnOdayaKatil.BackColor = Color.FromArgb(124, 58, 237);
+            btnOdayaKatil.Cursor = Cursors.Hand;
+            btnOdayaKatil.FlatAppearance.BorderSize = 0;
+            btnOdayaKatil.FlatStyle = FlatStyle.Flat;
+            btnOdayaKatil.ForeColor = Color.White;
+            btnOdayaKatil.Location = new Point(335, 120);
+            btnOdayaKatil.Name = "btnOdayaKatil";
+            btnOdayaKatil.Size = new Size(115, 35);
+            btnOdayaKatil.TabIndex = 10;
+            btnOdayaKatil.Text = "Odaya Katıl";
+            btnOdayaKatil.UseVisualStyleBackColor = false;
+            btnOdayaKatil.Click += btnOdayaKatil_Click;
+            // 
             // Form1
-            Text = "Chat Uygulaması";
-            ClientSize = new System.Drawing.Size(1000, 680);
-            StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            BackColor = System.Drawing.Color.FromArgb(240, 244, 248);
-            Font = new System.Drawing.Font("Segoe UI", 10F);
-            MinimumSize = new System.Drawing.Size(850, 650);
-
-
-            
-            Controls.AddRange(new System.Windows.Forms.Control[]
-            {
-                lblBaslik, lblIp, txtIpAdresi,
-                lblKullanici, txtKullaniciAdi,
-                btnBaglan, btnBaglantiyiKes, lblDurum,
-                lblOda, cmbOda, btnOdayaKatil,
-                rtbSohbet, lblKullanicilar, lstKullanicilar,
-                lblOzelBaslik, txtOzelAlici, txtOzelMesaj,
-                btnOzelGonder, txtMesaj, btnMesajGonder
-            });
-
+            // 
+            BackColor = Color.FromArgb(240, 244, 248);
+            ClientSize = new Size(1000, 680);
+            Controls.Add(lblBaslik);
+            Controls.Add(lblIp);
+            Controls.Add(txtIpAdresi);
+            Controls.Add(lblKullanici);
+            Controls.Add(txtKullaniciAdi);
+            Controls.Add(btnBaglan);
+            Controls.Add(btnBaglantiyiKes);
+            Controls.Add(lblDurum);
+            Controls.Add(lblOda);
+            Controls.Add(cmbOda);
+            Controls.Add(btnOdayaKatil);
+            Controls.Add(rtbSohbet);
+            Controls.Add(lblKullanicilar);
+            Controls.Add(lstKullanicilar);
+            Controls.Add(lblOzelBaslik);
+            Controls.Add(txtOzelAlici);
+            Controls.Add(txtOzelMesaj);
+            Controls.Add(btnOzelGonder);
+            Controls.Add(txtMesaj);
+            Controls.Add(btnMesajGonder);
+            Font = new Font("Segoe UI", 10F);
+            MinimumSize = new Size(850, 650);
+            Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Yusuf HEX Chat Uygulaması";
             ResumeLayout(false);
             PerformLayout();
         }
 
-        
+
 
         #endregion
 

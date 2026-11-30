@@ -15,22 +15,20 @@ namespace ChatIstemci
 
         private CancellationTokenSource iptalKaynak;
 
+        // Aynı anda iki mesaj yazılırsa birbirine girmesin diye kilit
         private readonly SemaphoreSlim gondermeKilidi = new(1, 1);
 
         //Sunucudan mesaj geldiğinde çalışan
         public event Action<string> MesajAlindi;
 
-        //Bağlantı durumu değişirse çalışan
         public event Action<string> BaglantiDurumuDegisti;
         public event Action<string> KullaniciListesiAlindi;
 
 
 
 
-        //Sunucuya bağlanıyoruz
-        public async Task BaglanAsync(
-           string ipAdresi, int port,
-           string kullaniciAdi, string oda)
+        // Sunucuya bağlandık, giriş bilgisini yolladık ve dinlemeye başlar
+        public async Task BaglanAsync(string ipAdresi, int port,string kullaniciAdi, string oda)
         {
             try
             {
@@ -42,8 +40,7 @@ namespace ChatIstemci
 
                 okuyucu = new StreamReader(akis, Encoding.UTF8);
 
-                yazici = new StreamWriter(
-                    akis, new UTF8Encoding(false))
+                yazici = new StreamWriter(akis, new UTF8Encoding(false))
                 {
                     AutoFlush = true,
                     NewLine = "\n"
@@ -51,11 +48,9 @@ namespace ChatIstemci
 
                 iptalKaynak = new CancellationTokenSource();
 
-                await SatirGonderAsync(
-                    "GIRIS|" + kullaniciAdi + "|" + oda);
+                await SatirGonderAsync("GIRIS|" + kullaniciAdi + "|" + oda);
 
-                BaglantiDurumuDegisti?.Invoke(
-                    "Sunucuya bağlanıldı.");
+                BaglantiDurumuDegisti?.Invoke("Sunucuya bağlanıldı.");
 
                 _ = MesajlariDinleAsync(iptalKaynak.Token);
 
@@ -68,37 +63,29 @@ namespace ChatIstemci
             }
         }
 
-        //Sunucudan gelen mesajları dinleme
-
-        private async Task MesajlariDinleAsync(
-            CancellationToken belirteci)
+        // Sunucudan gelen satırları sürekli okuyoruz
+        // başındaki komuta göre olayı tetikle
+        private async Task MesajlariDinleAsync(CancellationToken belirteci)
         {
             try
             {
                 while (!belirteci.IsCancellationRequested)
                 {
-                    string mesaj =
-                        await okuyucu.ReadLineAsync(belirteci);
+                    string mesaj = await okuyucu.ReadLineAsync(belirteci);
 
-                    if (mesaj == null)
-                        break;
+                    if (mesaj == null) break;
 
                     if (mesaj.StartsWith("KULLANICILAR|"))
                     {
-                        KullaniciListesiAlindi?.Invoke(
-                            mesaj.Substring(13));
+                        KullaniciListesiAlindi?.Invoke(mesaj.Substring(13));
                     }
                     else if (mesaj.StartsWith("HATA|"))
                     {
-                        MesajAlindi?.Invoke(
-                            "[HATA] " + mesaj.Substring(5));
+                        MesajAlindi?.Invoke("[HATA] " + mesaj.Substring(5));
                     }
                     else if (mesaj.StartsWith("ODA_OK|"))
                     {
-                        MesajAlindi?.Invoke(
-                            "[SİSTEM] " +
-                            mesaj.Substring(7) +
-                            " odasına katıldınız.");
+                        MesajAlindi?.Invoke("[SİSTEM] " +mesaj.Substring(7) +" odasına katıldınız.");
                     }
                     else
                     {
@@ -117,10 +104,10 @@ namespace ChatIstemci
             }
             finally
             {
+                // Kullanıcı kendi isteğiyle kesmediyse sunucu koptu demektir
                 if (!belirteci.IsCancellationRequested)
                 {
-                    BaglantiDurumuDegisti?.Invoke(
-                        "Sunucu bağlantısı kesildi.");
+                    BaglantiDurumuDegisti?.Invoke("Sunucu bağlantısı kesildi.");
 
                     BaglantiyiKes();
                 }
@@ -128,15 +115,14 @@ namespace ChatIstemci
         }
 
 
+        // Sunucuya satır yazan ortak metod, diğer gönderme metodlarında bunu kullandık
         private async Task SatirGonderAsync(string mesaj)
         {
             await gondermeKilidi.WaitAsync();
 
             try
             {
-                if (yazici == null)
-                    throw new InvalidOperationException(
-                        "Bağlantı bulunamadı.");
+                if (yazici == null) throw new InvalidOperationException("Bağlantı bulunamadı.");
 
                 await yazici.WriteLineAsync(mesaj);
             }
@@ -147,26 +133,27 @@ namespace ChatIstemci
         }
 
 
-        //Sunucuya mesaj gönderme
+        
         public Task MesajGonderAsync(string mesaj)
         {
             return SatirGonderAsync("MESAJ|" + mesaj);
         }
 
+        // Belirli bir kullanıcıya özel mesaj gönderme
         public Task OzelMesajGonderAsync(
             string alici, string mesaj)
         {
-            return SatirGonderAsync(
-                "OZEL|" + alici + "|" + mesaj);
+            return SatirGonderAsync("OZEL|" + alici + "|" + mesaj);
         }
 
+        // Sunucudan oda değiştirmesini ister
         public Task OdayaKatilAsync(string oda)
         {
             return SatirGonderAsync("ODA|" + oda);
         }
 
 
-        //Bağlantıyı bitir
+        // Bağlantıyı kapatır ve kullanılan her şeyi temizler
         public void BaglantiyiKes()
         {
             try
